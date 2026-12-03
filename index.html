@@ -4,11 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-
-<title>Badugu Prem | Robotics Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Badugu Prem | Robotics & Automation</title>
 
 <style>
 * {
@@ -18,338 +14,250 @@
     scroll-behavior: smooth;
 }
 
-:root {
-    --black: #050505;
-    --gold: #d4af37;
-    --white: #ffffff;
-    --gray: #bdbdbd;
-    --card: #111111;
-}
-
 body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #080808;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
 }
 
-/* NAVIGATION */
+:root {
+    --gold: #d6ad55;
+    --white: #f5f5f5;
+    --muted: #aaa;
+    --panel: #121212;
+}
 
 nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: #080808;
-    padding: 20px 8%;
-    border-bottom: 1px solid #80651e;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 20px 8%;
+    border-bottom: 1px solid #242424;
+    position: sticky;
+    top: 0;
+    background: rgba(8,8,8,.96);
+    z-index: 10;
 }
 
 .logo {
-    font-family: 'Syne', sans-serif;
-    font-size: 28px;
     color: var(--gold);
-    font-weight: 800;
-    letter-spacing: 3px;
+    font-size: 23px;
+    font-weight: bold;
 }
 
-.nav-links {
-    display: flex;
-    gap: 25px;
-}
-
-.nav-links a {
-    text-decoration: none;
+nav a {
     color: white;
+    text-decoration: none;
+    margin-left: 25px;
     font-size: 14px;
-    transition: 0.3s;
 }
 
-.nav-links a:hover {
+nav a:hover {
     color: var(--gold);
 }
 
-/* HERO */
+section {
+    padding: 85px 9%;
+}
 
 .hero {
     min-height: 85vh;
-    padding: 70px 10%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     align-items: center;
-    gap: 45px;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
 }
 
 .tag {
     color: var(--gold);
     letter-spacing: 4px;
     font-size: 13px;
+    text-transform: uppercase;
 }
 
-.hero h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(48px, 7vw, 80px);
+h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
     margin: 20px 0;
 }
 
-.hero h1 span {
+h1 span, h2 span {
     color: var(--gold);
 }
 
-.hero h2 {
-    color: var(--gold);
-    font-size: 25px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    color: var(--gray);
-    line-height: 1.9;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 390px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 2px solid var(--gold);
-    box-shadow: 0 0 35px #d4af3730;
+.hero p, .section-description {
+    color: var(--muted);
+    max-width: 600px;
 }
 
 .btn {
     display: inline-block;
     margin-top: 28px;
-    padding: 14px 28px;
+    padding: 12px 25px;
     background: var(--gold);
-    color: black;
-    font-weight: 700;
+    color: #080808;
     text-decoration: none;
-    border-radius: 5px;
-    transition: 0.3s;
+    font-weight: bold;
+    border-radius: 4px;
 }
 
 .btn:hover {
     background: white;
-    transform: translateY(-4px);
 }
 
-/* SECTIONS */
-
-section {
-    padding: 75px 10%;
+.hero-art {
+    width: min(38%, 360px);
+    min-width: 230px;
 }
 
 .section-title {
-    text-align: center;
-    color: var(--gold);
-    font-family: 'Syne', sans-serif;
     font-size: 36px;
-    margin-bottom: 35px;
-}
-
-.subtitle {
-    text-align: center;
-    color: var(--gray);
-    margin-top: -20px;
-    margin-bottom: 35px;
-}
-
-p {
-    color: var(--gray);
-    line-height: 1.8;
-}
-
-/* ABOUT */
-
-.about {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    align-items: center;
-    gap: 40px;
-}
-
-.about img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border: 2px solid var(--gold);
-    border-radius: 12px;
-}
-
-.about h3 {
-    color: var(--gold);
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-/* SKILLS */
-
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-.skill {
-    border: 1px solid var(--gold);
-    padding: 13px 22px;
-    border-radius: 6px;
-    transition: 0.3s;
-}
-
-.skill:hover {
-    background: var(--gold);
-    color: black;
-}
-
-/* PROJECTS */
-
-.projects {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-}
-
-.card {
-    background: var(--card);
-    border: 1px solid #80651e;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: var(--gold);
-    box-shadow: 0 10px 30px #d4af3730;
-}
-
-.card img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    display: block;
-    transition: 0.4s;
-}
-
-.card:hover img {
-    transform: scale(1.04);
-}
-
-.card-content {
-    padding: 25px;
-}
-
-.card h3 {
-    color: var(--gold);
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-.card p {
-    font-size: 14px;
-}
-
-.card ul {
-    margin: 15px 0 0 20px;
-    color: var(--gray);
-    line-height: 2;
-    font-size: 14px;
-}
-
-.project-tag {
-    display: inline-block;
-    margin: 12px 5px 0 0;
-    padding: 7px 12px;
-    border: 1px solid #80651e;
-    border-radius: 20px;
-    color: var(--gold);
-    font-size: 12px;
-}
-
-/* EDUCATION */
-
-.education-card {
-    max-width: 650px;
-    margin: auto;
-    padding: 30px;
-    background: var(--card);
-    border-left: 3px solid var(--gold);
-}
-
-.education-card h3 {
-    color: var(--gold);
     margin-bottom: 12px;
 }
 
-/* CONTACT */
+.about-box, .project-card, .skill-card, .education-box {
+    background: var(--panel);
+    border: 1px solid #292929;
+    border-radius: 12px;
+}
 
-.contact {
+.about-box {
+    padding: 30px;
+    margin-top: 25px;
+    color: var(--muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.skill-card {
+    padding: 22px 12px;
     text-align: center;
-}
-
-.contact p {
-    margin: 14px 0;
-}
-
-.contact a {
     color: var(--gold);
-    text-decoration: none;
 }
 
-.contact a:hover {
-    color: white;
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
 }
 
-/* FOOTER */
+.project-card {
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.project-image {
+    background: #171717;
+    padding: 18px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-image svg {
+    width: 100%;
+    height: 100%;
+    max-height: 230px;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-info ul {
+    color: #ccc;
+    margin: 15px 0 0 20px;
+    font-size: 13px;
+}
+
+.education-box {
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.education-box h3 {
+    color: var(--gold);
+}
+
+.contact-box {
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--panel);
+    border: 1px solid #292929;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-top: 10px;
+}
 
 footer {
     text-align: center;
-    padding: 30px;
-    background: #090909;
-    border-top: 1px solid #80651e;
-    color: var(--gold);
+    padding: 25px;
+    color: #888;
+    border-top: 1px solid #292929;
+    font-size: 13px;
 }
 
-/* MOBILE */
-
-@media(max-width: 768px) {
-
+@media(max-width: 750px) {
     nav {
         flex-direction: column;
-        gap: 18px;
+        gap: 12px;
     }
 
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
     }
 
     .hero {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 65px;
     }
 
-    .hero-image img {
-        height: 280px;
+    .hero-art {
+        width: 80%;
+        max-width: 300px;
+        align-self: center;
     }
 
-    .about {
-        grid-template-columns: 1fr;
-    }
-
-    .about img {
-        max-width: 270px;
-    }
-
-    .projects {
+    .projects-grid {
         grid-template-columns: 1fr;
     }
 
     section {
-        padding: 60px 7%;
+        padding: 65px 7%;
     }
 }
 </style>
@@ -357,280 +265,260 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
-
 <nav>
     <div class="logo">PREM.</div>
-
-    <div class="nav-links">
+    <div>
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
     </div>
 </nav>
 
 <!-- HOME -->
-
 <section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">B.Tech | Robotics & Automation</div>
 
-    <div>
-        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+        <h1>BADUGU<br><span>PREM</span></h1>
 
-        <h1>BADUGU <span>PREM</span></h1>
-
-        <h2>Robotics & Automation Student</h2>
+        <h2>Future Robotics Engineer</h2>
 
         <p>
-            Exploring robotics, intelligent machines,
-            automation and innovative engineering solutions.
-
-            My passion is transforming ideas into
-            real-world robotic systems.
+            I am a Robotics and Automation student passionate about
+            building intelligent machines, robotic systems and
+            innovative engineering solutions.
         </p>
 
-        <a href="#projects" class="btn">
-            EXPLORE MY PROJECTS →
-        </a>
+        <a href="#projects" class="btn">Explore My Projects</a>
     </div>
 
-    <div class="hero-image">
-        <img
-        src="images/robotic-arm.jpg"
-        alt="Robotics engineering"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85'">
+    <!-- Embedded robotic arm illustration -->
+    <div class="hero-art">
+        <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#d6ad55" stroke-width="9"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M75 310 H245"/>
+                <path d="M110 310 L110 275"/>
+                <circle cx="110" cy="265" r="23" fill="#171717"/>
+                <path d="M110 242 L165 180"/>
+                <circle cx="165" cy="180" r="18" fill="#171717"/>
+                <path d="M165 180 L210 100"/>
+                <circle cx="210" cy="100" r="16" fill="#171717"/>
+                <path d="M210 100 L255 60"/>
+                <path d="M255 60 L280 45 M255 60 L275 85"/>
+            </g>
+            <g fill="#d6ad55">
+                <circle cx="110" cy="265" r="6"/>
+                <circle cx="165" cy="180" r="6"/>
+                <circle cx="210" cy="100" r="6"/>
+            </g>
+            <g stroke="#555" stroke-width="2" fill="none">
+                <path d="M45 330 H275"/>
+                <path d="M45 338 H275"/>
+            </g>
+            <text x="160" y="355" fill="#d6ad55"
+                  font-size="10" text-anchor="middle">
+                ROBOTICS & AUTOMATION
+            </text>
+        </svg>
     </div>
-
 </section>
 
 <!-- ABOUT -->
-
 <section id="about">
+    <div class="tag">Get to know me</div>
+    <h2 class="section-title">About <span>Me</span></h2>
 
-    <h2 class="section-title">ABOUT ME</h2>
+    <div class="about-box">
+        I am currently pursuing B.Tech in Robotics and Automation
+        at Lovely Professional University (LPU).
 
-    <div class="about">
+        <br><br>
 
-        <img
-        src="images/profile.jpg"
-        alt="Prem profile photograph"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85'">
+        I am interested in robotic manipulators, mobile robots,
+        automation, embedded systems and emerging technologies.
 
-        <div>
-            <h3>Who Am I?</h3>
+        <br><br>
 
-            <p>
-                Hello! I am Badugu Prem, a B.Tech Robotics
-                and Automation student at Lovely Professional
-                University.
-
-                <br><br>
-
-                I am passionate about robotics, embedded
-                systems, automation and intelligent machines.
-
-                <br><br>
-
-                My interests include robotic arm manipulators,
-                mobile robots, sensor technologies and
-                practical engineering projects.
-
-                <br><br>
-
-                My goal is to become an innovative engineer
-                and develop solutions for real-world problems.
-            </p>
-        </div>
-
+        My goal is to transform creative ideas into practical
+        engineering projects and real-world solutions.
     </div>
-
 </section>
 
 <!-- SKILLS -->
-
 <section id="skills">
+    <div class="tag">What I work with</div>
+    <h2 class="section-title">My <span>Skills</span></h2>
 
-    <h2 class="section-title">MY SKILLS</h2>
-
-    <p class="subtitle">
-        Technologies and tools I am learning
-    </p>
-
-    <div class="skills">
-
-        <div class="skill">C Programming</div>
-        <div class="skill">Arduino IDE</div>
-        <div class="skill">Robotics</div>
-        <div class="skill">Servo Motors</div>
-        <div class="skill">MPU6050</div>
-        <div class="skill">Sensors</div>
-        <div class="skill">Embedded Systems</div>
-        <div class="skill">Circuit Simulation</div>
-        <div class="skill">HTML & CSS</div>
-
+    <div class="skills-grid">
+        <div class="skill-card">Robotics</div>
+        <div class="skill-card">Arduino</div>
+        <div class="skill-card">C Programming</div>
+        <div class="skill-card">CAD Design</div>
+        <div class="skill-card">Embedded Systems</div>
+        <div class="skill-card">Automation</div>
     </div>
-
 </section>
 
-<!-- MY TWO PROJECTS ONLY -->
-
+<!-- PROJECTS -->
 <section id="projects">
-
-    <h2 class="section-title">MY PROJECTS</h2>
-
-    <p class="subtitle">
-        Two engineering projects showcasing my interest in robotics
+    <div class="tag">My engineering work</div>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <p class="section-description">
+        Two of my robotics project concepts and prototypes.
     </p>
 
-    <div class="projects">
+    <div class="projects-grid">
 
-        <!-- PROJECT 1: 4 DOF ARM -->
+        <!-- PROJECT 1 -->
+        <div class="project-card">
+            <div class="project-image">
 
-        <div class="card">
+                <!-- Embedded 4 DOF robotic arm illustration -->
+                <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#d6ad55" stroke-width="13"
+                       stroke-linecap="round" fill="none">
+                        <path d="M100 240 H400"/>
+                        <path d="M190 235 L190 190"/>
+                        <path d="M190 190 L265 140"/>
+                        <path d="M265 140 L320 75"/>
+                        <path d="M320 75 L385 45"/>
+                        <path d="M385 45 L420 25"/>
+                        <path d="M385 45 L420 70"/>
+                    </g>
+                    <g fill="#222" stroke="#d6ad55" stroke-width="6">
+                        <circle cx="190" cy="190" r="19"/>
+                        <circle cx="265" cy="140" r="17"/>
+                        <circle cx="320" cy="75" r="16"/>
+                        <circle cx="385" cy="45" r="14"/>
+                    </g>
+                    <g fill="#d6ad55">
+                        <circle cx="190" cy="190" r="5"/>
+                        <circle cx="265" cy="140" r="5"/>
+                        <circle cx="320" cy="75" r="5"/>
+                    </g>
+                    <text x="250" y="270" fill="white"
+                          font-size="15" text-anchor="middle">
+                        4 DOF ROBOTIC ARM
+                    </text>
+                </svg>
 
-            <img
-            src="images/4dof-arm.jpg"
-            alt="4 DOF robotic arm project"
-            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=85'">
+            </div>
 
-            <div class="card-content">
-
-                <h3>4 DOF Robotic Arm</h3>
+            <div class="project-info">
+                <h3>01. 4 DOF Robotic Arm</h3>
 
                 <p>
-                    A four-degree-of-freedom robotic arm
-                    designed to perform controlled movements
-                    and pick-and-place operations using
-                    servo motors and Arduino.
+                    A four-degree-of-freedom robotic manipulator
+                    designed to perform basic pick-and-place tasks
+                    with controlled joint movement.
                 </p>
 
                 <ul>
                     <li>Four degrees of freedom</li>
+                    <li>Servo motor-based movement</li>
                     <li>Arduino-based control</li>
-                    <li>Servo motor movement</li>
-                    <li>Robotic gripper mechanism</li>
-                    <li>Pick-and-place applications</li>
+                    <li>Pick-and-place application</li>
                 </ul>
+            </div>
+        </div>
 
-                <span class="project-tag">Arduino</span>
-                <span class="project-tag">Servo Motors</span>
-                <span class="project-tag">Robotics</span>
+        <!-- PROJECT 2 -->
+        <div class="project-card">
+            <div class="project-image">
+
+                <!-- Embedded gesture rover illustration -->
+                <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#d6ad55" stroke-width="5" fill="none">
+                        <rect x="130" y="105" width="240" height="95" rx="15"/>
+                        <path d="M190 105 L215 65 H285 L310 105"/>
+                        <path d="M215 65 V45 H285 V65"/>
+                    </g>
+                    <g fill="#d6ad55">
+                        <circle cx="180" cy="210" r="28"/>
+                        <circle cx="320" cy="210" r="28"/>
+                    </g>
+                    <g fill="#171717">
+                        <circle cx="180" cy="210" r="12"/>
+                        <circle cx="320" cy="210" r="12"/>
+                    </g>
+                    <g stroke="#d6ad55" stroke-width="4" fill="none">
+                        <path d="M250 40 V15 M238 27 L250 15 L262 27"/>
+                        <path d="M390 100 Q440 130 390 160"/>
+                        <path d="M110 100 Q60 130 110 160"/>
+                    </g>
+                    <text x="250" y="260" fill="white"
+                          font-size="15" text-anchor="middle">
+                        GESTURE CONTROLLED ROVER
+                    </text>
+                </svg>
 
             </div>
 
-        </div>
-
-
-        <!-- PROJECT 2: HAND GESTURE ROBOT -->
-
-        <div class="card">
-
-            <img
-            src="images/hand-gesture-robot.jpg"
-            alt="Hand gesture controlled robot project"
-            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85'">
-
-            <div class="card-content">
-
-                <h3>Hand Gesture Controlled Robot</h3>
+            <div class="project-info">
+                <h3>02. Hand Gesture Controlled Robot</h3>
 
                 <p>
-                    A gesture-controlled mobile robot that
-                    responds to hand movements using an
-                    MPU6050 accelerometer and gyroscope
-                    sensor with wireless communication.
+                    A wireless mobile robot controlled through
+                    hand gestures using an accelerometer-based
+                    glove and Bluetooth communication.
                 </p>
 
                 <ul>
-                    <li>MPU6050 gesture sensing</li>
-                    <li>Arduino Nano controller</li>
+                    <li>MPU6050 accelerometer and gyroscope</li>
+                    <li>Arduino Nano controllers</li>
                     <li>HC-05 Bluetooth communication</li>
-                    <li>L298N motor driver</li>
-                    <li>Forward, backward, left, right and stop</li>
+                    <li>L298N motor driver and DC motors</li>
                 </ul>
-
-                <span class="project-tag">MPU6050</span>
-                <span class="project-tag">Arduino</span>
-                <span class="project-tag">Bluetooth</span>
-
             </div>
-
         </div>
 
     </div>
-
 </section>
 
 <!-- EDUCATION -->
-
 <section id="education">
+    <div class="tag">Academic background</div>
+    <h2 class="section-title">My <span>Education</span></h2>
 
-    <h2 class="section-title">EDUCATION</h2>
-
-    <div class="education-card">
-
-        <h3>B.Tech - Robotics and Automation</h3>
-
-        <p>
-            Lovely Professional University
-            <br>
-            First Year
-            <br>
-            2026 - Present
-        </p>
-
+    <div class="education-box">
+        <h3>Bachelor of Technology</h3>
+        <p>Robotics and Automation</p>
+        <p>Lovely Professional University (LPU)</p>
+        <p>Currently Pursuing</p>
     </div>
-
 </section>
 
 <!-- CONTACT -->
+<section id="contact">
+    <div class="tag">Let's connect</div>
+    <h2 class="section-title">Contact <span>Me</span></h2>
 
-<section id="contact" class="contact">
+    <div class="contact-box">
+        <h2>Have an idea or project?</h2>
+        <p>Let's connect and create something innovative.</p>
 
-    <h2 class="section-title">LET'S CONNECT</h2>
-
-    <p>
-        Let's connect, share ideas and build innovative
-        engineering solutions together.
-    </p>
-
-    <p>
-        Email:
-        <a href="mailto:YOUR_EMAIL@gmail.com">
-            YOUR_EMAIL@gmail.com
+        <!-- Replace with your email -->
+        <a class="btn" href="mailto:badugupremprem@gmail.com">
+            Email Me
         </a>
-    </p>
 
-    <p>
-        GitHub:
-        <a href="https://github.com/YOUR_USERNAME">
-            My GitHub Profile
-        </a>
-    </p>
-
-    <p>
-        LinkedIn:
-        <a href="https://www.linkedin.com/">
-            My LinkedIn
-        </a>
-    </p>
-
+        <p style="margin-top:22px;">
+            GitHub:
+            <a href="https://github.com/badugupremprem"
+               style="color:#d6ad55;">
+                View My GitHub
+            </a>
+        </p>
+    </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-
-    <p>
-        © 2026 BADUGU PREM | ROBOTICS & AUTOMATION
-    </p>
-
-    <p>
-        DREAM • BUILD • INNOVATE
-    </p>
-
+    © 2026 Badugu Prem | Robotics & Automation
+    <br>
+    Designed with passion for technology.
 </footer>
 
 </body>
