@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Badugu Prem - Robotics and Automation Engineering Student and Aspiring Industrial Robotics Engineer.">
+<title>Badugu Prem | Robotics Engineer</title>
+
+<style>
+:root {
+  --bg: #080808;
+  --card: #121212;
+  --gold: #d6ad60;
+  --white: #f5f5f5;
+  --muted: #a3a3a3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,.95);
+  border-bottom: 1px solid #252525;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 75px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.menu-btn {
+  display: none;
+  color: var(--gold);
+  background: none;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 85% 45%, #332510 0%, transparent 38%),
+    #080808;
+}
+
+.hero-content { max-width: 760px; }
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.gold { color: var(--gold); }
+
+.hero h2 {
+  color: #ccc;
+  font-size: clamp(18px, 3vw, 25px);
+  font-weight: normal;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 25px 0;
+  max-width: 620px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  margin: 6px 8px 6px 0;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 4px;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.btn.primary {
+  background: var(--gold);
+  color: #080808;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #080808;
+  border-color: #fff;
+}
+
+section { padding: 90px 0; }
+
+.section-title {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.section-title span { color: var(--gold); }
+
+.section-sub {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.about-text {
+  color: #bcbcbc;
+  max-width: 850px;
+  font-size: 16px;
+}
+
+.skills-grid, .project-grid, .career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border: 1px solid #292929;
+  border-radius: 9px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.card p, .card li {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-icon {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.tech {
+  color: var(--gold);
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.education {
+  border-left: 2px solid var(--gold);
+  padding: 10px 25px;
+  background: var(--card);
+}
+
+.education h3 { color: var(--gold); }
+
+.timeline {
+  border-left: 2px solid var(--gold);
+  padding-left: 25px;
+}
+
+.timeline-item {
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.timeline-item h3 { color: var(--gold); }
+
+.contact-box {
+  background: var(--card);
+  padding: 35px;
+  border: 1px solid #292929;
+  border-radius: 10px;
+}
+
+.contact-box p {
+  margin: 12px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+footer {
+  border-top: 1px solid #292929;
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #101010;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-links.active { display: flex; }
+  .hero { min-height: 75vh; }
+  section { padding: 65px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">BP.</a>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="container hero-content">
+    <div class="tag">ROBOTICS • AUTOMATION • INNOVATION</div>
+
+    <h1>BADUGU <span class="gold">PREM</span></h1>
+
+    <h2>Robotics & Automation Engineering Student</h2>
+
+    <p>
+      Aspiring Industrial Robotics Engineer passionate about
+      intelligent machines, industrial automation, embedded systems
+      and the future of robotics.
+    </p>
+
+    <a href="#projects" class="btn primary">Explore My Projects</a>
+    <a href="resume.pdf" class="btn" target="_blank">Download Resume</a>
+  </div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <p class="section-sub">My journey into robotics and engineering.</p>
+
+    <p class="about-text">
+      I am a first-year B.Tech student pursuing Robotics and Automation
+      Engineering at Lovely Professional University.
+      I am passionate about understanding how machines work and how
+      technology can transform industries.
+
+      My interests include industrial robotics, PLC programming,
+      embedded systems, robot manipulation, mechatronics and
+      intelligent automation.
+
+      I believe in learning through practical projects,
+      experimentation and continuous improvement.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+    <p class="section-sub">Technologies and concepts I am learning.</p>
+
+    <div class="skills-grid">
+      <div class="card">
+        <h3>Programming</h3>
+        <p>C Programming</p>
+        <p>Arduino IDE</p>
+        <p>Embedded Programming</p>
+      </div>
+
+      <div class="card">
+        <h3>Electronics</h3>
+        <p>Basic Electronics</p>
+        <p>Sensors & Actuators</p>
+        <p>Motor Drivers</p>
+      </div>
+
+      <div class="card">
+        <h3>Robotics</h3>
+        <p>Robotics Fundamentals</p>
+        <p>Servo Motor Control</p>
+        <p>DC Motor Control</p>
+      </div>
+
+      <div class="card">
+        <h3>Automation</h3>
+        <p>PLC Fundamentals</p>
+        <p>Industrial Automation</p>
+        <p>Mechatronics</p>
+      </div>
+
+      <div class="card">
+        <h3>Hardware</h3>
+        <p>Arduino</p>
+        <p>ESP32</p>
+        <p>MPU6050</p>
+      </div>
+
+      <div class="card">
+        <h3>Development</h3>
+        <p>Git & GitHub</p>
+        <p>Problem Solving</p>
+        <p>Technical Documentation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <p class="section-sub">Practical engineering and robotics projects.</p>
+
+    <div class="project-grid">
+
+      <div class="card">
+        <div class="project-icon">🤖</div>
+        <h3>Gesture-Controlled Rover</h3>
+        <p>
+          A mobile rover designed to respond to hand gestures
+          using an accelerometer-based glove and wireless
+          communication.
+        </p>
+        <div class="tech">
+          Arduino • MPU6050 • Bluetooth • L298N
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="project-icon">🦾</div>
+        <h3>4-DOF Robotic Arm</h3>
+        <p>
+          A four-degree-of-freedom robotic arm concept
+          designed for pick-and-place operations using
+          servo motors.
+        </p>
+        <div class="tech">
+          ESP32 • Servo Motors • PCA9685
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">My <span>Education</span></h2>
+    <p class="section-sub">Academic background.</p>
+
+    <div class="education">
+      <h3>Bachelor of Technology</h3>
+      <p>Robotics and Automation Engineering</p>
+      <p>Lovely Professional University</p>
+      <p class="gold">2026 – 2030</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+
+<section id="career">
+  <div class="container">
+    <h2 class="section-title">Career <span>Interests</span></h2>
+
+    <div class="career-grid">
+      <div class="card"><h3>Industrial Robotics</h3><p>Industrial robot systems and applications.</p></div>
+      <div class="card"><h3>Robot Programming</h3><p>Robot motion and programming fundamentals.</p></div>
+      <div class="card"><h3>PLC Automation</h3><p>Industrial control and automation systems.</p></div>
+      <div class="card"><h3>Robot Maintenance</h3><p>Installation, troubleshooting and maintenance.</p></div>
+      <div class="card"><h3>System Integration</h3><p>Connecting robots, sensors and automation systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+
+<section id="journey">
+  <div class="container">
+    <h2 class="section-title">Learning <span>Journey</span></h2>
+    <p class="section-sub">My roadmap towards becoming an Industrial Robotics Engineer.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>2026 – Robotics Fundamentals</h3>
+        <p>Electronics, Arduino, C programming and robotics basics.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>2027 – Embedded Systems & PLC</h3>
+        <p>ESP32, PLC fundamentals, sensors and automation projects.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>2028 – Industrial Robotics</h3>
+        <p>Robot programming, simulation and industrial applications.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>2029 – Advanced Projects</h3>
+        <p>Industrial automation projects and practical experience.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>2030 – Career Preparation</h3>
+        <p>Internships, placement preparation and engineering career opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <p class="section-sub">Let's connect and discuss robotics and technology.</p>
+
+    <div class="contact-box">
+      <p><strong class="gold">Name:</strong> Badugu Prem</p>
+      <p><strong class="gold">Email:</strong>
+        <a href="mailto:badugupremprem@gmail.com">
+          badugupremprem@gmail.com
+        </a>
+      </p>
+
+      <p><strong class="gold">LinkedIn:</strong>
+        <a href="https://www.linkedin.com/in/prem-badugu-647168407/" target="_blank">
+          View LinkedIn Profile
+        </a>
+      </p>
+
+      <p><strong class="gold">GitHub:</strong>
+        <a href="https://github.com/" target="_blank">
+          Add Your GitHub Profile
+        </a>
+      </p>
+
+      <a class="btn primary"
+         href="mailto:badugupremprem@gmail.com">
+         Contact Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Badugu Prem | Robotics & Automation Engineering
+  <p>Designed with passion for robotics and innovation.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("active");
+  });
+});
+</script>
+
+</body>
+</html>
